@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Город без границ — доступная среда для всех</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="bootstrap-icons-1.13.1/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+ 
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            <i class="bi bi-geo-alt-fill text-primary me-2"></i>Город<span class="text-primary">без границ</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active fw-semibold" href="index.html">Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог мест</a></li>
+                <li class="nav-item"><a class="nav-link" href="forum.html">Форум</a></li>
+               
+            </ul>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Вход</button>
+                <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#registerModal">Регистрация</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ПОИСК -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 mb-4 mb-lg-0">
+                <h1 class="display-4 fw-bold mb-3">Город, в котором <span class="border-bottom border-warning border-4">каждый</span> чувствует себя комфортно</h1>
+                <p class="lead mb-4">Находите доступные кафе, магазины, поликлиники, театры и маршруты с учетом потребностей людей с нарушениями слуха.</p>
+                
+                <!-- Поисковая строка -->
+                <form action="catalog.html" method="get" class="mb-3">
+                    <div class="input-group input-group-lg bg-white rounded-4 shadow">
+                        <span class="input-group-text bg-transparent border-0"><i class="bi bi-search text-primary"></i></span>
+                        <input type="text" name="search" class="form-control border-0 py-3" placeholder="Введите название места или адрес..." aria-label="Поиск">
+                        <button class="btn btn-warning px-4 fw-bold rounded-end-4" type="submit">Найти</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-5">
+                <div class="bg-white p-4 rounded-4 shadow">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <i class="bi bi-megaphone-fill text-warning fs-1"></i>
+                        <div>
+                            <h4 class="fw-bold text-dark mb-1">Новое на платформе</h4>
+                            <p class="text-secondary mb-0">15+ новых доступных мест добавлены в этом месяце</p>
+                        </div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <img src="images/cafe.jpg" width="100" height="140" class="img-fluid rounded-3" alt="Кафе">
+                        </div>
+                        <div class="col-4">
+                            <img src="images/hospital1.jpg" width="100" height="140" class="img-fluid rounded-3" alt="Поликлиника">
+                        </div>
+                        <div class="col-4">
+                            <img src="images/theatre1.jpg" width="100" height="140" class="img-fluid rounded-3" alt="Театр">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- БЫСТРЫЕ КАТЕГОРИИ -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">Что вы ищете?</h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-6 col-md-3">
+                <a href="catalog.html?type=cafe" class="btn btn-outline-primary category-btn w-100 py-4 rounded-4 border-2">
+                    <i class="bi bi-cup-hot-fill display-5 d-block mb-2"></i>
+                    <span class="fw-bold fs-5">Кафе и рестораны</span>
+                    <span class="d-block small text-secondary">с визуальным меню</span>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="catalog.html?type=hospital" class="btn btn-outline-primary category-btn w-100 py-4 rounded-4 border-2">
+                    <i class="bi bi-hospital display-5 d-block mb-2"></i>
+                    <span class="fw-bold fs-5">Медицина</span>
+                    <span class="d-block small text-secondary">с сурдопереводом</span>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="catalog.html?type=culture" class="btn btn-outline-primary category-btn w-100 py-4 rounded-4 border-2">
+                    <i class="bi bi-building display-5 d-block mb-2"></i>
+                    <span class="fw-bold fs-5">Культура</span>
+                    <span class="d-block small text-secondary">театры, кино, музеи</span>
+                </a>
+            </div>
+            <div class="col-6 col-md-3">
+                <a href="catalog.html?type=transport" class="btn btn-outline-primary category-btn w-100 py-4 rounded-4 border-2">
+                    <i class="bi bi-bus-front-fill display-5 d-block mb-2"></i>
+                    <span class="fw-bold fs-5">Транспорт</span>
+                    <span class="d-block small text-secondary">с табло и световыми сигналами</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ОСНОВНЫЕ ФУНКЦИОНАЛЬНЫЕ БЛОКИ -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">Наши возможности</h2>
+        
+        <div class="row g-4">
+            <!-- Блок 1: Доступность инфраструктуры -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="text-center mt-4 mb-3">
+                        <div class="bg-primary-soft rounded-circle d-inline-flex p-3">
+                            <i class="bi bi-building text-primary fs-1"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold mb-3">Доступность инфраструктуры</h5>
+                        <p class="text-secondary small mb-3">Подбор доступных заведений</p>
+                        <ul class="list-unstyled text-start small">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Сурдопереводчики</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Таблички со шрифтом Брайля</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Световые сигналы</li>
+                        </ul>
+                        <a href="catalog.html?type=accessible" class="btn btn-outline-primary btn-sm w-100 mt-3 rounded-pill">Найти места →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Блок 2: Социальные рекомендации -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="text-center mt-4 mb-3">
+                        <div class="bg-success-soft rounded-circle d-inline-flex p-3">
+                            <i class="bi bi-star-fill text-success fs-1"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold mb-3">Социальные рекомендации</h5>
+                        <p class="text-secondary small mb-3">Отзывы и рейтинги</p>
+                        <ul class="list-unstyled text-start small">
+                            <li class="mb-2"><i class="bi bi-chat-quote text-success me-2"></i>Оценки реальных пользователей</li>
+                            <li class="mb-2"><i class="bi bi-exclamation-triangle text-warning me-2"></i>Предупреждения о проблемах</li>
+                            <li class="mb-2"><i class="bi bi-hand-thumbs-up text-primary me-2"></i>Рекомендации</li>
+                        </ul>
+                        <a href="forum.html" class="btn btn-outline-success btn-sm w-100 mt-3 rounded-pill">Читать отзывы →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Блок 3: Навигация и маршруты -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="text-center mt-4 mb-3">
+                        <div class="bg-warning-soft rounded-circle d-inline-flex p-3">
+                            <i class="bi bi-signpost-split text-warning fs-1"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold mb-3">Навигация и маршруты</h5>
+                        <p class="text-secondary small mb-3">Оптимальные пути движения</p>
+                        <ul class="list-unstyled text-start small">
+                            <li class="mb-2"><i class="bi bi-signpost text-success me-2"></i>Благоустроенные переходы</li>
+                            <li class="mb-2"><i class="bi bi-train-front text-primary me-2"></i>Станции с табло</li>
+                            <li class="mb-2"><i class="bi bi-bus-front text-info me-2"></i>Остановки с информацией</li>
+                        </ul>
+                        <a href="catalog.html?type=route" class="btn btn-outline-warning btn-sm w-100 mt-3 rounded-pill">Построить маршрут →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Блок 4: Обучение -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="text-center mt-4 mb-3">
+                        <div class="bg-info-soft rounded-circle d-inline-flex p-3">
+                            <i class="bi bi-mortarboard text-info fs-1"></i>
+                        </div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold mb-3">Обучение</h5>
+                        <p class="text-secondary small mb-3">Развитие коммуникационных навыков</p>
+                        <ul class="list-unstyled text-start small">
+                            <li class="mb-2"><i class="bi bi-play-circle text-success me-2"></i>Видеоуроки жестового языка</li>
+                            <li class="mb-2"><i class="bi bi-book text-primary me-2"></i>Полезные инструкции</li>
+                            <li class="mb-2"><i class="bi bi-camera-video text-warning me-2"></i>Практические занятия</li>
+                        </ul>
+                        <a href="catalog.html?type=course" class="btn btn-outline-info btn-sm w-100 mt-3 rounded-pill">Начать обучение →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПОПУЛЯРНЫЕ МЕСТА -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">Популярные места рядом с вами</h2>
+            <a href="catalog.html" class="text-decoration-none">Смотреть всё <i class="bi bi-arrow-right"></i></a>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Карточка 1: Кафе -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100" data-bs-toggle="modal" data-bs-target="#placeModal1" style="cursor: pointer;">
+                    <img src="images/cafe.jpg" width="300" height="200" class="card-img-top" alt="Кафе">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="badge bg-primary">Кафе</span>
+                            <span class="rating-stars">★★★★★</span>
+                        </div>
+                        <h5 class="card-title fw-bold">Кофейня "Тишина"</h5>
+                        <p class="card-text small text-secondary">ул. Ленина, 15</p>
+                        <div class="mb-2">
+                            <span class="badge bg-light text-dark me-1"><i class="bi bi-chat-quote text-success"></i> меню с картинками</span>
+                            <span class="badge bg-light text-dark"><i class="bi bi-hand-index-thumb text-primary"></i> персонал знает жесты</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 2: Поликлиника -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100" data-bs-toggle="modal" data-bs-target="#placeModal2" style="cursor: pointer;">
+                    <img src="images/hospital1.jpg" width="300" height="200" class="card-img-top" alt="Поликлиника">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="badge bg-success">Медицина</span>
+                            <span class="rating-stars">★★★★☆</span>
+                        </div>
+                        <h5 class="card-title fw-bold">Горполиклиника-"Моя поликлиника"</h5>
+                        <p class="card-text small text-secondary">пр. Мира, 42</p>
+                        <div class="mb-2">
+                            <span class="badge bg-light text-dark me-1"><i class="bi bi-check-circle-fill text-success"></i> сурдопереводчик</span>
+                            <span class="badge bg-light text-dark"><i class="bi bi-eye-fill text-primary"></i> световое табло</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 3: Театр -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100" data-bs-toggle="modal" data-bs-target="#placeModal3" style="cursor: pointer;">
+                    <img src="images/theatre1.jpg" width="300" height="200" class="card-img-top" alt="Театр">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="badge bg-warning text-dark">Культура</span>
+                            <span class="rating-stars">★★★★★</span>
+                        </div>
+                        <h5 class="card-title fw-bold">Театр "Жест"</h5>
+                        <p class="card-text small text-secondary">ул. Пушкина, 10</p>
+                        <div class="mb-2">
+                            <span class="badge bg-light text-dark me-1"><i class="bi bi-chat-quote"></i> субтитры</span>
+                            <span class="badge bg-light text-dark"><i class="bi bi-hand-index-thumb"></i> спектакли с переводом</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 4: Станция метро -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100" data-bs-toggle="modal" data-bs-target="#placeModal4" style="cursor: pointer;">
+                    <img src="images/metro.jpg" width="300" height="200" class="card-img-top" alt="Метро">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="badge bg-info text-dark">Транспорт</span>
+                            <span class="rating-stars">★★★★☆</span>
+                        </div>
+                        <h5 class="card-title fw-bold">Станция метро "Площадь Революции"</h5>
+                        <p class="card-text small text-secondary">линия 1</p>
+                        <div class="mb-2">
+                            <span class="badge bg-light text-dark me-1"><i class="bi bi-tv"></i> информационные табло</span>
+                            <span class="badge bg-light text-dark"><i class="bi bi-lightbulb"></i> световые сигналы</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ОБУЧЕНИЕ И РАЗВИТИЕ КОММУНИКАЦИОННЫХ НАВЫКОВ -->
+<section class="py-5 bg-light" id="education">
+    <div class="container">
+        <h2 class="fw-bold mb-4"><i class="bi bi-mortarboard-fill text-primary me-2"></i>Обучение и развитие навыков</h2>
+        <p class="text-secondary mb-4">Полезные инструкции, видеоуроки и курсы для развития коммуникативных способностей</p>
+        
+        <div class="row g-4">
+            <!-- Карточка 1: Видеоуроки жестового языка -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="position-relative">
+                        <img src="images/kurs1.jpg" class="card-img-top" alt="Курс жестового языка" style="height: 160px;">
+                        
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-2">Русский жестовый язык</h5>
+                        <p class="small text-secondary mb-2">Базовый курс для начинающих</p>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-camera-video text-primary me-1"></i>
+                            <small class="text-secondary">42 видеоурока</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-people-fill text-primary me-1"></i>
+                            <small class="text-secondary">1 234 ученика</small>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary w-100 rounded-pill" data-bs-toggle="modal" data-bs-target="#courseDetailModal1">
+                            Начать обучение
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 2: Практические занятия -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="position-relative">
+                        <img src="images/practice.webp" class="card-img-top" alt="Практические занятия" style="height: 160px;">
+                        <span class="position-absolute top-0 end-0 badge bg-success m-2">Новое</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-2">Практикум общения</h5>
+                        <p class="small text-secondary mb-2">Тренировка диалогов с носителями языка</p>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-chat-dots text-primary me-1"></i>
+                            <small class="text-secondary">24 интерактивных урока</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-star-fill text-warning me-1"></i>
+                            <small class="text-secondary">4.8 (456 оценок)</small>
+                        </div>
+                        <a href="#" class="btn btn-outline-success w-100 rounded-pill" data-bs-toggle="modal" data-bs-target="#courseDetailModal2">
+                            Попробовать
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+           <!-- Карточка 3: Инструкции для транспорта -->
+
+<div class="col-md-6 col-lg-3">
+    <div class="card h-100 border-0 shadow-sm">
+        <div class="position-relative">
+            <img src="images/transport.jpeg" class="card-img-top" alt="Транспорт" style="height: 160px;">
+        </div>
+        <div class="card-body">
+            <h5 class="fw-bold mb-2">Транспортный навигатор</h5>
+            <p class="small text-secondary mb-2">Транспорт: автобусы, такси</p>
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-bus-front text-primary me-1"></i>
+                <small class="text-secondary">световые табло, остановки</small>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-download text-primary me-1"></i>
+                <small class="text-secondary">памятка в метро</small>
+            </div>
+            <a href="#" class="btn btn-outline-warning w-100 rounded-pill" data-bs-toggle="modal" data-bs-target="#courseDetailModal3">
+                Скачать инструкции
+            </a>
+        </div>
+    </div>
+</div>
+            
+            <!-- Карточка 4: Видео-словарь -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="position-relative">
+                        <img src="images/dictionary.png" class="card-img-top" alt="Словарь жестов" style="height: 160px;">
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-2">Видео-словарь жестов</h5>
+                        <p class="small text-secondary mb-2">500+ жестов для повседневной жизни</p>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-play-circle text-primary me-1"></i>
+                            <small class="text-secondary">видео с пояснениями</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-search text-primary me-1"></i>
+                            <small class="text-secondary">поиск по категориям</small>
+                        </div>
+                        <a href="#" class="btn btn-outline-info w-100 rounded-pill" data-bs-toggle="modal" data-bs-target="#courseDetailModal4">
+                            Изучать жесты
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ссылка на все курсы -->
+        <div class="text-center mt-4">
+            <a href="#" class="btn btn-link text-primary fw-bold" data-bs-toggle="modal" data-bs-target="#allCoursesModal">
+                Все обучающие материалы <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ПОДВАЛ -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold"><i class="bi bi-geo-alt-fill me-2"></i>Город без границ</h5>
+                <p class="small text-white-50">Информационно-навигационная платформа для людей с нарушениями слуха. Проект создан для повышения комфорта и автономии в городской среде.</p>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h6>Навигация</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="index.html" class="text-white-50 text-decoration-none">Главная</a></li>
+                    <li><a href="catalog.html" class="text-white-50 text-decoration-none">Каталог мест</a></li>
+                    <li><a href="forum.html" class="text-white-50 text-decoration-none">Форум</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6>Поддержка</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="#" class="text-white-50 text-decoration-none">О проекте</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Контакты</a></li>
+                    <li><a href="#" class="text-white-50 text-decoration-none">Пользовательское соглашение</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6>Свяжитесь с нами</h6>
+                <div class="d-flex gap-3 fs-4">
+                    <a href="#" class="text-white-50"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="text-white-50"><i class="bi bi-vk"></i></a>
+                    <a href="#" class="text-white-50"><i class="bi bi-envelope-fill"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center text-white-50 small">
+            &copy 2026 Город без границ — Веб-Гении
+        </div>
+    </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ КАФЕ-->
+<div class="modal fade" id="placeModal1" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Кофейня "Тишина"</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <img src="images/cafe.jpg" width="400" height="300" class="img-fluid rounded-4 w-100" alt="Кафе">
+                    </div>
+                    <div class="col-md-7">
+                        <span class="badge bg-primary mb-2">Кафе</span>
+                        <div class="rating-stars mb-2">★★★★★ (5.0)</div>
+                        <p class="text-secondary mb-2"><i class="bi bi-geo-alt"></i> ул. Ленина, 15</p>
+                        <p class="text-secondary mb-3">Уютная кофейня с визуальным меню и персоналом, владеющим жестовым языком.</p>
+                        
+                        <h6 class="fw-bold mb-2">Доступно:</h6>
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark px-3 py-2 me-2"><i class="bi bi-chat-quote text-primary"></i> меню с картинками</span>
+                            <span class="badge bg-light text-dark px-3 py-2"><i class="bi bi-hand-index-thumb text-primary"></i> персонал знает жесты</span>
+                            <span class="badge bg-light text-dark px-3 py-2"><i class="bi bi-lightbulb text-primary"></i> световые сигналы</span>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-3">Оставить отзыв</h6>
+                            <select class="form-select mb-2">
+                                <option>5 ★★★★★</option>
+                                <option>4 ★★★★☆</option>
+                                <option>3 ★★★☆☆</option>
+                            </select>
+                            <textarea class="form-control mb-2" rows="2" placeholder="Ваш отзыв..."></textarea>
+                            <button class="btn btn-primary w-100 rounded-pill" onclick="alert('Спасибо за отзыв!')">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4" onclick="window.open('https://maps.example.com', '_blank')">Построить маршрут</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПОЛИКЛИНИКИ -->
+<div class="modal fade" id="placeModal2" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 bg-success text-white">
+                <h5 class="modal-title fw-bold fs-4">Горполиклиника "Моя поликлиника"</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <img src="images/hospital1.jpg" width="400" height="300" class="img-fluid rounded-4 w-100" alt="Поликлиника">
+                        <div class="mt-3">
+                            <span class="badge bg-success w-100 p-2 fs-6">Медицина</span>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="rating-stars mb-2">★★★★☆ (4.3)</div>
+                        <p class="text-secondary mb-2"><i class="bi bi-geo-alt"></i> пр. Мира, 42</p>
+                        <p class="text-secondary mb-3">Городская поликлиника с полной адаптацией для людей с нарушением слуха. Есть сурдопереводчик по предварительной записи, световое табло с номерами очереди.</p>
+                        
+                        <h6 class="fw-bold mb-2">Доступно:</h6>
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-check-circle-fill text-success"></i> сурдопереводчик</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-eye-fill text-primary"></i> световое табло</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-chat-quote text-primary"></i> текстовые консультации</span>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-2">Часы работы:</h6>
+                            <p class="mb-1">Пн-Пт: 8:00 - 20:00</p>
+                            <p class="mb-1">Сб: 9:00 - 15:00</p>
+                            <p class="mb-3">Вс: выходной</p>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-2">Оставить отзыв</h6>
+                            <select class="form-select mb-2">
+                                <option>5 ★★★★★</option>
+                                <option selected>4 ★★★★☆</option>
+                                <option>3 ★★★☆☆</option>
+                            </select>
+                            <textarea class="form-control mb-2" rows="2" placeholder="Ваш отзыв..."></textarea>
+                            <button class="btn btn-success w-100 rounded-pill" onclick="alert('Спасибо за отзыв!')">Отправить</button>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6 class="fw-bold mb-2">Последние отзывы:</h6>
+                            <div class="border rounded p-2 mb-2 bg-light">
+                                <strong>Елена:</strong> <span class="rating-stars">★★★★☆</span>
+                                <p class="mb-0 small">Сурдопереводчик очень помог на приеме</p>
+                            </div>
+                            <div class="border rounded p-2 bg-light">
+                                <strong>Михаил:</strong> <span class="rating-stars">★★★★★</span>
+                                <p class="mb-0 small">Удобное световое табло, все понятно</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-success rounded-pill px-4" onclick="showRoute('Горполиклиника Моя поликлиника', 'пр. Мира, 42', 55.75, 37.62)">
+                    <i class="bi bi-map me-2"></i>Построить маршрут
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ТЕАТРА -->
+<div class="modal fade" id="placeModal3" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 bg-warning text-dark">
+                <h5 class="modal-title fw-bold fs-4">Театр "Жест"</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <img src="images/theatre1.jpg" width="400" height="300" class="img-fluid rounded-4 w-100" alt="Театр">
+                        <div class="mt-3">
+                            <span class="badge bg-warning text-dark w-100 p-2 fs-6">Культура</span>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="rating-stars mb-2">★★★★★ (4.9)</div>
+                        <p class="text-secondary mb-2"><i class="bi bi-geo-alt"></i> ул. Пушкина, 10</p>
+                        <p class="text-secondary mb-3">Первый театр в городе, где все спектакли сопровождаются переводом на жестовый язык. В зале установлены световые сигналы и бегущая строка.</p>
+                        
+                        <h6 class="fw-bold mb-2">Доступно:</h6>
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-chat-quote text-primary"></i> субтитры</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-hand-index-thumb text-primary"></i> перевод на жестовый</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-lightbulb text-primary"></i> световые сигналы</span>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-2">Афиша на неделю:</h6>
+                            <p class="mb-1">🎭 21 марта - "Вишневый сад" (с переводом)</p>
+                            <p class="mb-1">🎭 22 марта - "Гроза" (с субтитрами)</p>
+                            <p class="mb-3">🎭 23 марта - "Три сестры" (с переводом)</p>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-2">Оставить отзыв</h6>
+                            <select class="form-select mb-2">
+                                <option>5 ★★★★★</option>
+                                <option>4 ★★★★☆</option>
+                                <option>3 ★★★☆☆</option>
+                            </select>
+                            <textarea class="form-control mb-2" rows="2" placeholder="Ваш отзыв..."></textarea>
+                            <button class="btn btn-warning w-100 rounded-pill" onclick="alert('Спасибо за отзыв!')">Отправить</button>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6 class="fw-bold mb-2">Последние отзывы:</h6>
+                            <div class="border rounded p-2 mb-2 bg-light">
+                                <strong>Анна:</strong> <span class="rating-stars">★★★★★</span>
+                                <p class="mb-0 small">Потрясающий спектакль, перевод на высшем уровне</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-warning rounded-pill px-4" onclick="showRoute('Театр Жест', 'ул. Пушкина, 10', 55.76, 37.61)">
+                    <i class="bi bi-map me-2"></i>Построить маршрут
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ СТАНЦИИ МЕТРО -->
+<div class="modal fade" id="placeModal4" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 bg-info text-white">
+                <h5 class="modal-title fw-bold fs-4">Станция метро "Площадь Революции"</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <img src="images/metro.jpg" width="400" height="300" class="img-fluid rounded-4 w-100" alt="Метро">
+                        <div class="mt-3">
+                            <span class="badge bg-info text-white w-100 p-2 fs-6">Транспорт</span>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="rating-stars mb-2">★★★★☆ (4.2)</div>
+                        <p class="text-secondary mb-2"><i class="bi bi-geo-alt"></i> линия 1, центральный район</p>
+                        <p class="text-secondary mb-3">Современная станция метро с полной информационной поддержкой для людей с нарушением слуха. Установлены электронные табло с временем прибытия поездов и световые сигналы.</p>
+                        
+                        <h6 class="fw-bold mb-2">Доступно:</h6>
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-tv text-primary"></i> информационные табло</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-lightbulb text-primary"></i> световые сигналы</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-signpost text-primary"></i> визуальные указатели</span>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-2">Схема станции:</h6>
+                            <p class="mb-1">🚇 Выходы в центр (ул. Ленина, пр. Мира)</p>
+                            <p class="mb-1">🕒 Режим работы: 5:30 - 1:00</p>
+                            <p class="mb-3">⏱️ Интервал движения: 2-4 минуты</p>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-2">Оставить отзыв</h6>
+                            <select class="form-select mb-2">
+                                <option>5 ★★★★★</option>
+                                <option selected>4 ★★★★☆</option>
+                                <option>3 ★★★☆☆</option>
+                            </select>
+                            <textarea class="form-control mb-2" rows="2" placeholder="Ваш отзыв..."></textarea>
+                            <button class="btn btn-info w-100 rounded-pill" onclick="alert('Спасибо за отзыв!')">Отправить</button>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6 class="fw-bold mb-2">Последние отзывы:</h6>
+                            <div class="border rounded p-2 mb-2 bg-light">
+                                <strong>Дмитрий:</strong> <span class="rating-stars">★★★★☆</span>
+                                <p class="mb-0 small">Табло очень удобные, всегда видно время</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-info rounded-pill px-4" onclick="showRoute('Станция метро Площадь Революции', 'м. Площадь Революции', 55.76, 37.62)">
+                    <i class="bi bi-map me-2"></i>Построить маршрут
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!--  МОДАЛЬНОЕ ОКНО ВХОДА -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Вход на платформу</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="example@mail.ru">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control" placeholder="">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--  МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Регистрация</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Имя</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- МОДАЛЬНОЕ ОКНО КУРСА 1 -->
+<div class="modal fade" id="courseDetailModal1" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 bg-primary text-white">
+                <h5 class="modal-title fw-bold fs-4">Русский жестовый язык. Базовый курс</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <img src="images/kurs1.jpg" class="img-fluid rounded-4 w-100" alt="Курс">
+                       
+                    </div>
+                    <div class="col-md-7">
+                        <p class="text-secondary mb-3">Полный базовый курс русского жестового языка для начинающих. 42 видеоурока с упражнениями и тестами.</p>
+                        
+                        <h6 class="fw-bold mb-2">Программа курса:</h6>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Алфавит и дактилология (5 уроков)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Приветствия и знакомство (4 урока)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Семья и дом (6 уроков)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Еда и магазины (5 уроков)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Город и транспорт (7 уроков)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Медицина (5 уроков)</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Практические диалоги (10 уроков)</li>
+                        </ul>
+                        
+                        <hr>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="bi bi-people-fill text-primary me-1"></i>
+                                <span>1 234 ученика</span>
+                            </div>
+                            <div>
+                                <i class="bi bi-star-fill text-warning me-1"></i>
+                                <span>4.8 (456 оценок)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4">
+                    <i class="bi bi-play-circle me-2"></i>Начать обучение
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО "Все курсы" -->
+<div class="modal fade" id="allCoursesModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0 bg-primary text-white">
+                <h5 class="modal-title fw-bold fs-4">Все обучающие материалы</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold">🎥 Видеокурсы</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-play-circle me-2 text-primary"></i>РЖЯ для начинающих</li>
+                                    <li class="mb-2"><i class="bi bi-play-circle me-2 text-primary"></i>Разговорный жестовый</li>
+                                    <li class="mb-2"><i class="bi bi-play-circle me-2 text-primary"></i>Жесты для экстренных ситуаций</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold">📚 Инструкции</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-file-text me-2 text-success"></i>Как вызвать такси</li>
+                                    <li class="mb-2"><i class="bi bi-file-text me-2 text-success"></i>Посещение поликлиники</li>
+                                    <li class="mb-2"><i class="bi bi-file-text me-2 text-success"></i>Как объяснить боль</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold">📱 Приложения</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-phone me-2 text-warning"></i>Словарь жестов</li>
+                                    <li class="mb-2"><i class="bi bi-phone me-2 text-warning"></i>Тренажер диалогов</li>
+                                    <li class="mb-2"><i class="bi bi-phone me-2 text-warning"></i>Переводчик текста в жесты</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+   <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

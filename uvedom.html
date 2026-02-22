@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уведомления и подписки — Город без границ</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="bootstrap-icons-1.13.1/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            <i class="bi bi-geo-alt-fill text-primary me-2"></i>Город<span class="text-primary">без границ</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог мест</a></li>
+                <li class="nav-item"><a class="nav-link active fw-semibold" href="uvedom.html">Уведомления</a></li>
+               
+            </ul>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Вход</button>
+                <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#registerModal">Регистрация</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ХЛЕБНЫЕ КРОШКИ -->
+<div class="bg-light py-2">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Главная</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Уведомления</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- ЗАГОЛОВОК -->
+<section class="py-4">
+    <div class="container">
+        <h2 class="fw-bold">Уведомления и подписки</h2>
+        <p class="text-secondary">Настройте push-уведомления о новых местах, событиях и скидках</p>
+    </div>
+</section>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<section class="pb-5">
+    <div class="container">
+        <div class="row">
+            <!-- ЛЕВАЯ КОЛОНКА: НАСТРОЙКИ ПОДПИСОК -->
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-gear-fill text-primary me-2"></i>Настройки подписок</h5>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <h6 class="fw-bold mb-3">Типы заведений</h6>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="subscribeCafe" checked>
+                                <label class="form-check-label" for="subscribeCafe">
+                                    <i class="bi bi-cup-hot-fill text-primary me-1"></i> Кафе и рестораны
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="subscribeHospital" checked>
+                                <label class="form-check-label" for="subscribeHospital">
+                                    <i class="bi bi-hospital text-success me-1"></i> Медицина
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="subscribeCulture" checked>
+                                <label class="form-check-label" for="subscribeCulture">
+                                    <i class="bi bi-building text-warning me-1"></i> Театры и кино
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="subscribeTransport" checked>
+                                <label class="form-check-label" for="subscribeTransport">
+                                    <i class="bi bi-bus-front-fill text-info me-1"></i> Транспорт
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="subscribeShops">
+                                <label class="form-check-label" for="subscribeShops">
+                                    <i class="bi bi-shop text-secondary me-1"></i> Магазины и ТЦ
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="subscribeBanks">
+                                <label class="form-check-label" for="subscribeBanks">
+                                    <i class="bi bi-bank text-primary me-1"></i> Банки
+                                </label>
+                            </div>
+                            
+                            <h6 class="fw-bold mb-3">Типы уведомлений</h6>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="notifyNew" checked>
+                                <label class="form-check-label" for="notifyNew">
+                                    <i class="bi bi-plus-circle-fill text-success me-1"></i> Новые места
+                                </label>
+                                <div class="small text-secondary ms-4">При добавлении новых заведений</div>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="notifyEvents" checked>
+                                <label class="form-check-label" for="notifyEvents">
+                                    <i class="bi bi-calendar-event-fill text-warning me-1"></i> События и акции
+                                </label>
+                                <div class="small text-secondary ms-4">Скидки, премьеры, мастер-классы</div>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="notifyRoutes" checked>
+                                <label class="form-check-label" for="notifyRoutes">
+                                    <i class="bi bi-signpost-split-fill text-primary me-1"></i> Новые маршруты
+                                </label>
+                                <div class="small text-secondary ms-4">Открытие доступных путей</div>
+                            </div>
+                            
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="notifyReviews">
+                                <label class="form-check-label" for="notifyReviews">
+                                    <i class="bi bi-chat-quote-fill text-info me-1"></i> Отзывы на мои места
+                                </label>
+                                <div class="small text-secondary ms-4">Когда оставляют отзывы</div>
+                            </div>
+                            
+                            <button class="btn btn-primary w-100 rounded-pill py-2" onclick="alert('Настройки сохранены!')">
+                                <i class="bi bi-check2-circle me-2"></i>Сохранить настройки
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ПРАВАЯ КОЛОНКА: ЛЕНТА УВЕДОМЛЕНИЙ -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-bell-fill text-primary me-2"></i>Лента уведомлений</h5>
+                        <span class="badge bg-primary rounded-pill">12 новых</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <!-- Уведомление 1: Новое место -->
+                            <div class="list-group-item p-3 d-flex align-items-start">
+                                <div class="bg-success-soft rounded-circle p-2 me-3">
+                                    <i class="bi bi-plus-circle-fill text-success"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Новое кафе с визуальным меню</h6>
+                                        <small class="text-secondary">2 часа назад</small>
+                                    </div>
+                                    <p class="small text-secondary mb-1">Кофейня "Тишина" на ул. Ленина, 15</p>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-light text-dark"><i class="bi bi-cup-hot-fill text-primary"></i> кафе</span>
+                                        <span class="badge bg-light text-dark"><i class="bi bi-chat-quote text-success"></i> визуальное меню</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Уведомление 2: Акция -->
+                            <div class="list-group-item p-3 d-flex align-items-start bg-light">
+                                <div class="bg-warning-soft rounded-circle p-2 me-3">
+                                    <i class="bi bi-tag-fill text-warning"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Скидка 20% в кинотеатре "Синема"</h6>
+                                        <small class="text-secondary">вчера</small>
+                                    </div>
+                                    <p class="small text-secondary mb-1">Для подписчиков все сеансы с субтитрами со скидкой</p>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-light text-dark"><i class="bi bi-film text-warning"></i> кино</span>
+                                        <span class="badge bg-light text-dark"><i class="bi bi-chat-quote text-success"></i> субтитры</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Уведомление 3: Новый маршрут -->
+                            <div class="list-group-item p-3 d-flex align-items-start">
+                                <div class="bg-info-soft rounded-circle p-2 me-3">
+                                    <i class="bi bi-signpost-split-fill text-info"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Открыт доступный маршрут до центра</h6>
+                                        <small class="text-secondary">2 дня назад</small>
+                                    </div>
+                                    <p class="small text-secondary mb-1">Через станцию метро "Площадь" с табло и световыми сигналами</p>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-light text-dark"><i class="bi bi-bus-front-fill text-info"></i> транспорт</span>
+                                        <span class="badge bg-light text-dark"><i class="bi bi-tv"></i> табло</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Уведомление 4: Новое медицинское учреждение -->
+                            <div class="list-group-item p-3 d-flex align-items-start">
+                                <div class="bg-success-soft rounded-circle p-2 me-3">
+                                    <i class="bi bi-plus-circle-fill text-success"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Новая поликлиника с сурдопереводчиком</h6>
+                                        <small class="text-secondary">3 дня назад</small>
+                                    </div>
+                                    <p class="small text-secondary mb-1">Центр здоровья на ул. Здоровья, 3</p>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-light text-dark"><i class="bi bi-hospital text-success"></i> медицина</span>
+                                        <span class="badge bg-light text-dark"><i class="bi bi-hand-index-thumb"></i> сурдопереводчик</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Уведомление 5: Событие -->
+                            <div class="list-group-item p-3 d-flex align-items-start">
+                                <div class="bg-warning-soft rounded-circle p-2 me-3">
+                                    <i class="bi bi-calendar-event-fill text-warning"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Спектакль с переводом на жестовый язык</h6>
+                                        <small class="text-secondary">5 дней назад</small>
+                                    </div>
+                                    <p class="small text-secondary mb-1">Театр "Жест", 25 января в 19:00</p>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-light text-dark"><i class="bi bi-building text-warning"></i> театр</span>
+                                        <span class="badge bg-light text-dark"><i class="bi bi-hand-index-thumb"></i> перевод</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Уведомление 6: Новый отзыв -->
+                            <div class="list-group-item p-3 d-flex align-items-start bg-light">
+                                <div class="bg-primary-soft rounded-circle p-2 me-3">
+                                    <i class="bi bi-chat-quote-fill text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="fw-bold mb-1">Новый отзыв на ваше место</h6>
+                                        <small class="text-secondary">неделю назад</small>
+                                    </div>
+                                    <p class="small text-secondary mb-1">Анна оценила кофейню "Тишина" на 5 звезд</p>
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-light text-dark"><i class="bi bi-star-fill text-warning"></i> 5.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white py-3 text-center">
+                        <button class="btn btn-link text-primary fw-bold" onclick="alert('Загружены все уведомления')">
+                            Показать ещё <i class="bi bi-arrow-down ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- БЛОК ПОДПИСОК НА СОБЫТИЯ -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-calendar-check-fill text-primary me-2"></i>Ближайшие события и акции</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="card border-0 bg-light h-100">
+                                    <div class="card-body">
+                                        <span class="badge bg-warning mb-2">🔥 Скидка 30%</span>
+                                        <h6 class="fw-bold">Кофейня "Тишина"</h6>
+                                        <p class="small text-secondary">Всю неделю скидка на десерты для подписчиков</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-secondary">до 28 марта</small>
+                                            <i class="bi bi-cup-hot-fill text-primary"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 bg-light h-100">
+                                    <div class="card-body">
+                                        <span class="badge bg-primary mb-2">🎭 Премьера</span>
+                                        <h6 class="fw-bold">Театр "Жест"</h6>
+                                        <p class="small text-secondary">Спектакль "Вишневый сад" с переводом на жестовый</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-secondary">25 марта 19:00</small>
+                                            <i class="bi bi-building text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-0 bg-light h-100">
+                                    <div class="card-body">
+                                        <span class="badge bg-success mb-2">🆓 Бесплатно</span>
+                                        <h6 class="fw-bold">Мастер-класс по жестовому языку</h6>
+                                        <p class="small text-secondary">В библиотеке для слепых и глухих</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <small class="text-secondary">28 марта 15:00</small>
+                                            <i class="bi bi-mortarboard text-success"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- БЛОК Push-УВЕДОМЛЕНИЙ -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm bg-primary text-white">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="fw-bold mb-2"><i class="bi bi-bell-fill me-2"></i>Включите push-уведомления</h5>
+                                <p class="mb-md-0 opacity-75">Получайте мгновенные оповещения о новых доступных местах, маршрутах и событиях прямо на ваш телефон</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-warning rounded-pill px-4 py-2 fw-bold" onclick="alert('Push-уведомления включены!')">
+                                    <i class="bi bi-bell me-2"></i>Включить
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ПОДВАЛ -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold"><i class="bi bi-geo-alt-fill me-2"></i>Город без границ</h5>
+                <p class="small text-white-50">Информационно-навигационная платформа для людей с нарушениями слуха.</p>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h6>Навигация</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="index.html" class="text-white-50 text-decoration-none">Главная</a></li>
+                    <li><a href="catalog.html" class="text-white-50 text-decoration-none">Каталог мест</a></li>
+                    <li><a href="uvedom.html" class="text-white-50 text-decoration-none">Уведомления</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                 <h6 class="fw-bold">О проекте</h6>
+<ul class="list-unstyled small">
+    <li><a href="#about" class="text-white-50 text-decoration-none">О платформе</a></li>
+    <li><a href="#team" class="text-white-50 text-decoration-none">Команда «Веб-Гении»</a></li>
+   
+    <li><a href="#privacy" class="text-white-50 text-decoration-none">Политика конфиденциальности</a></li>
+</ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6>Свяжитесь с нами</h6>
+                <div class="d-flex gap-3 fs-4">
+                    <a href="#" class="text-white-50"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="text-white-50"><i class="bi bi-vk"></i></a>
+                    <a href="#" class="text-white-50"><i class="bi bi-envelope-fill"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center text-white-50 small">
+            &copy 2026 Город без границ — Веб-Гении
+        </div>
+    </div>
+</footer>
+
+<!-- МОДАЛЬНЫЕ ОКНА ВХОДА/РЕГИСТРАЦИИ -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Вход</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <button class="btn btn-primary w-100 rounded-pill">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Регистрация</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Имя</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <button class="btn btn-primary w-100 rounded-pill">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

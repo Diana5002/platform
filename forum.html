@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форум — Город без границ</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="bootstrap-icons-1.13.1/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!--  НАВИГАЦИЯ  -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            <i class="bi bi-geo-alt-fill text-primary me-2"></i>Город<span class="text-primary">без границ</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог мест</a></li>
+                <li class="nav-item"><a class="nav-link active fw-semibold" href="forum.html">Форум</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Вход</button>
+                <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#registerModal">Регистрация</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ХЛЕБНЫЕ КРОШКИ -->
+<div class="bg-light py-2">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Главная</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Форум</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- ЗАГОЛОВОК ФОРУМА -->
+<section class="bg-primary text-white py-4">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div>
+                <h2 class="fw-bold"><i class="bi bi-people-fill me-2"></i>Сообщество</h2>
+                <p class="mb-0">Обсуждаем доступность городской среды, делимся опытом и помогаем друг другу</p>
+            </div>
+            <button class="btn btn-warning rounded-pill px-4 py-2 fw-bold mt-3 mt-md-0" data-bs-toggle="modal" data-bs-target="#newModal">
+                Новая тема
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ПОИСК ПО ФОРУМУ -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search text-primary"></i></span>
+                    <input type="text" class="form-control" placeholder="Поиск по форуму...">
+                    <button class="btn btn-primary">Найти</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<section class="pb-5">
+    <div class="container">
+        <div class="row">
+            <!-- ЛЕВАЯ КОЛОНКА: КАТЕГОРИИ -->
+            <div class="col-md-3 mb-4">
+                <div class="list-group">
+                    <a href="forum.html" class="list-group-item list-group-item-action active bg-primary border-primary">
+                        <i class="bi bi-chat-dots-fill me-2"></i>Все темы
+                        <span class="badge bg-white text-primary float-end">10</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="bi bi-cup-hot-fill me-2"></i>Кафе и рестораны
+                        <span class="badge bg-secondary float-end">3</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="bi bi-hospital me-2"></i>Медицина
+                        <span class="badge bg-secondary float-end">2</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="bi bi-building me-2"></i>Культура
+                        <span class="badge bg-secondary float-end">2</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="bi bi-bus-front-fill me-2"></i>Транспорт
+                        <span class="badge bg-secondary float-end">2</span>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="bi bi-shop me-2"></i>Магазины
+                        <span class="badge bg-secondary float-end">1</span>
+                    </a>
+                </div>
+                
+                <!-- Активные пользователи -->
+                <div class="card mt-4 border-0 shadow-sm">
+                    <div class="card-header bg-white fw-bold">Активные сегодня</div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="user-avatar"><i class="bi bi-person"></i></div>
+                            <div>
+                                <strong>Елена</strong>
+                                <div><small class="text-secondary">8 сообщений</small></div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="user-avatar"><i class="bi bi-person"></i></div>
+                            <div>
+                                <strong>Михаил</strong>
+                                <div><small class="text-secondary">5 сообщений</small></div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="user-avatar"><i class="bi bi-person"></i></div>
+                            <div>
+                                <strong>Анна</strong>
+                                <div><small class="text-secondary">3 сообщения</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ПРАВАЯ КОЛОНКА: ТЕМЫ -->
+            <div class="col-md-9">
+                <!-- Закрепленная тема -->
+                <div class="forum-category">
+                    <h5 class="fw-bold">Правила форума и рекомендации</h5>
+                    <p class="small text-secondary mb-0">Будьте вежливы, делитесь опытом, помогайте друг другу</p>
+                </div>
+                
+                <!-- Список тем -->
+                <div class="bg-white rounded shadow-sm">
+                    <!-- Тема 1 -->
+                    <div class="topic-row" data-bs-toggle="modal" data-bs-target="#Modal1">
+                        <div class="d-flex gap-3">
+                            <div class="user-avatar"><i class="bi bi-person-circle"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <h6 class="fw-bold mb-0">Кафе с визуальным меню и персоналом, знающим жесты</h6>
+                                    <small class="text-secondary">15.03.2026</small>
+                                </div>
+                                <div class="small text-secondary mb-2">
+                                    Автор: <span class="fw-semibold">Елена</span> · Последний ответ: <span class="fw-semibold">Антон</span>
+                                </div>
+                                <div class="d-flex gap-3 small">
+                                    <span><i class="bi bi-chat"></i> 18 ответов</span>
+                                    <span><i class="bi bi-eye"></i> 124 просмотра</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Тема 2 -->
+                    <div class="topic-row" data-bs-toggle="modal" data-bs-target="#Modal2">
+                        <div class="d-flex gap-3">
+                            <div class="user-avatar"><i class="bi bi-person-circle"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <h6 class="fw-bold mb-0">В каких поликлиниках есть сурдопереводчик?</h6>
+                                    <small class="text-secondary">14.03.2026</small>
+                                </div>
+                                <div class="small text-secondary mb-2">
+                                    Автор: <span class="fw-semibold">Дмитрий</span> · Последний ответ: <span class="fw-semibold">Ольга</span>
+                                </div>
+                                <div class="d-flex gap-3 small">
+                                    <span><i class="bi bi-chat"></i> 12 ответов</span>
+                                    <span><i class="bi bi-eye"></i> 89 просмотров</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Тема 3 -->
+                    <div class="topic-row" data-bs-toggle="modal" data-bs-target="#Modal3">
+                        <div class="d-flex gap-3">
+                            <div class="user-avatar"><i class="bi bi-person-circle"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <h6 class="fw-bold mb-0">Станции метро с информационными табло и световыми сигналами</h6>
+                                    <small class="text-secondary">13.03.2026</small>
+                                </div>
+                                <div class="small text-secondary mb-2">
+                                    Автор: <span class="fw-semibold">Анна</span> · Последний ответ: <span class="fw-semibold">Павел</span>
+                                </div>
+                                <div class="d-flex gap-3 small">
+                                    <span><i class="bi bi-chat"></i> 24 ответа</span>
+                                    <span><i class="bi bi-eye"></i> 156 просмотров</span>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Тема 4 -->
+                    <div class="topic-row" data-bs-toggle="modal" data-bs-target="#Modal4">
+                        <div class="d-flex gap-3">
+                            <div class="user-avatar"><i class="bi bi-person-circle"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <h6 class="fw-bold mb-0">Театры с субтитрами и переводом на жестовый язык</h6>
+                                    <small class="text-secondary">12.03.2026</small>
+                                </div>
+                                <div class="small text-secondary mb-2">
+                                    Автор: <span class="fw-semibold">Игорь</span> · Последний ответ: <span class="fw-semibold">Мария</span>
+                                </div>
+                                <div class="d-flex gap-3 small">
+                                    <span><i class="bi bi-chat"></i> 31 ответ</span>
+                                    <span><i class="bi bi-eye"></i> 203 просмотра</span>
+                                </div>
+                             
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Тема 5 -->
+                    <div class="topic-row" data-bs-toggle="modal" data-bs-target="#Modal5">
+                        <div class="d-flex gap-3">
+                            <div class="user-avatar"><i class="bi bi-person-circle"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <h6 class="fw-bold mb-0">Магазины с тактильными указателями и табличками Брайля</h6>
+                                    <small class="text-secondary">11.03.2026</small>
+                                </div>
+                                <div class="small text-secondary mb-2">
+                                    Автор: <span class="fw-semibold">Светлана</span> · Последний ответ: <span class="fw-semibold">Наталья</span>
+                                </div>
+                                <div class="d-flex gap-3 small">
+                                    <span><i class="bi bi-chat"></i> 9 ответов</span>
+                                    <span><i class="bi bi-eye"></i> 67 просмотров</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Тема 6 -->
+                    <div class="topic-row" data-bs-toggle="modal" data-bs-target="#Modal6">
+                        <div class="d-flex gap-3">
+                            <div class="user-avatar"><i class="bi bi-person-circle"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <h6 class="fw-bold mb-0">Как пользоваться индукционной петлей в общественных местах?</h6>
+                                    <small class="text-secondary">10.03.2026</small>
+                                </div>
+                                <div class="small text-secondary mb-2">
+                                    Автор: <span class="fw-semibold">Алексей</span> · Последний ответ: <span class="fw-semibold">Денис</span>
+                                </div>
+                                <div class="d-flex gap-3 small">
+                                    <span><i class="bi bi-chat"></i> 15 ответов</span>
+                                    <span><i class="bi bi-eye"></i> 98 просмотров</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Пагинация -->
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="forum.html">1</a></li>
+                        <li class="page-item"><a class="page-link" href="forum-page2.html">2</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="forum-page2.html">
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="text-center text-secondary small mt-2">
+                    Страница 1 из 2 (всего 12 тем)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold"><i class="bi bi-geo-alt-fill me-2"></i>Город без границ</h5>
+                <p class="small text-white-50">Информационно-навигационная платформа для людей с нарушениями слуха.</p>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h6>Навигация</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="index.html" class="text-white-50 text-decoration-none">Главная</a></li>
+                    <li><a href="catalog.html" class="text-white-50 text-decoration-none">Каталог мест</a></li>
+                    <li><a href="forum.html" class="text-white-50 text-decoration-none">Форум</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6>О проекте</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="#" class="text-white-50 text-decoration-none">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6>Мы в соцсетях</h6>
+                <div class="d-flex gap-3 fs-4">
+                    <a href="#" class="text-white-50"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="text-white-50"><i class="bi bi-vk"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center text-white-50 small">
+            &copy 2026 Город без границ — Веб-Гении
+        </div>
+    </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО ТЕМЫ 1 -->
+<div class="modal fade" id="Modal1" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Кафе с визуальным меню и персоналом, знающим жесты</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div>
+                        <strong>Елена</strong>
+                        <small class="text-secondary">· 15.03.2026</small>
+                    </div>
+                </div>
+                <p class="mb-4">Ищу кафе или рестораны, где есть визуальное меню (с картинками) и персонал, который может объясниться жестами. Живу в центре, но готова ездить в другие районы.</p>
+                
+                <h6 class="fw-bold mb-3">Ответы:</h6>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Антон</strong>
+                        <small class="text-secondary">· 5 часов назад</small>
+                    </div>
+                    <p class="mb-0">Кофейня "Тишина" на Ленина, 15. Там отличное визуальное меню, и бариста знают базовые жесты. Очень уютно!</p>
+                </div>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Мария</strong>
+                        <small class="text-secondary">· вчера</small>
+                    </div>
+                    <p class="mb-0">Ресторан "Вкус жизни" на набережной. Там официанты проходили курсы жестового языка, и меню на планшетах с картинками.</p>
+                </div>
+                
+                <textarea class="form-control mt-3" rows="2" placeholder="Написать ответ..."></textarea>
+                <button class="btn btn-primary w-100 rounded-pill mt-3" onclick="alert('Ответ отправлен!')">Ответить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ТЕМЫ 2 -->
+<div class="modal fade" id="Modal2" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">В каких поликлиниках есть сурдопереводчик?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div>
+                        <strong>Дмитрий</strong>
+                        <small class="text-secondary">· 14.03.2026</small>
+                    </div>
+                </div>
+                <p class="mb-4">Нужно посетить врача, но без сурдопереводчика сложно объяснить симптомы. Подскажите поликлиники, где есть такая услуга.</p>
+                
+                <h6 class="fw-bold mb-3">Ответы:</h6>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Ольга</strong>
+                        <small class="text-secondary">· 3 часа назад</small>
+                    </div>
+                    <p class="mb-0">Городская поликлиника №3 на Мира, 42. Там есть сурдопереводчик по предварительной записи.</p>
+                </div>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Павел</strong>
+                        <small class="text-secondary">· вчера</small>
+                    </div>
+                    <p class="mb-0">Центр здоровья для глухих на ул. Здоровья, 3. Там специально обученный персонал и текстовые консультации.</p>
+                </div>
+                
+                <textarea class="form-control mt-3" rows="2" placeholder="Написать ответ..."></textarea>
+                <button class="btn btn-primary w-100 rounded-pill mt-3" onclick="alert('Ответ отправлен!')">Ответить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ТЕМЫ 3 -->
+<div class="modal fade" id="Modal3" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Станции метро с информационными табло и световыми сигналами</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div>
+                        <strong>Анна</strong>
+                        <small class="text-secondary">· 13.03.2026</small>
+                    </div>
+                </div>
+                <p class="mb-4">Какие станции метро оборудованы информационными табло с текстом и световыми сигналами прибытия поезда?</p>
+                
+                <h6 class="fw-bold mb-3">Ответы:</h6>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Павел</strong>
+                        <small class="text-secondary">· 2 дня назад</small>
+                    </div>
+                    <p class="mb-0">Станция "Площадь" на первой линии. Там новые табло и световые сигналы над дверями.</p>
+                </div>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Ирина</strong>
+                        <small class="text-secondary">· 3 дня назад</small>
+                    </div>
+                    <p class="mb-0">На всех новых станциях (после 2020 года) есть такие табло. Например, "Гагаринская", "Парковая".</p>
+                </div>
+                
+                <textarea class="form-control mt-3" rows="2" placeholder="Написать ответ..."></textarea>
+                <button class="btn btn-primary w-100 rounded-pill mt-3" onclick="alert('Ответ отправлен!')">Ответить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ТЕМЫ 4 -->
+<div class="modal fade" id="Modal4" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Театры с субтитрами и переводом на жестовый язык</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div>
+                        <strong>Игорь</strong>
+                        <small class="text-secondary">· 12.03.2026</small>
+                    </div>
+                </div>
+                <p class="mb-4">Хочу сводить семью в театр. Какие театры показывают спектакли с субтитрами или переводом на жестовый язык?</p>
+                
+                <h6 class="fw-bold mb-3">Ответы:</h6>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Мария</strong>
+                        <small class="text-secondary">· 1 день назад</small>
+                    </div>
+                    <p class="mb-0">Театр "Жест" на Пушкина, 10. Все спектакли идут с переводом, это их специализация.</p>
+                </div>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Сергей</strong>
+                        <small class="text-secondary">· 2 дня назад</small>
+                    </div>
+                    <p class="mb-0">В театре "Современник" есть спектакли с субтитрами, обычно раз в месяц. Смотрите афишу.</p>
+                </div>
+                
+                <textarea class="form-control mt-3" rows="2" placeholder="Написать ответ..."></textarea>
+                <button class="btn btn-primary w-100 rounded-pill mt-3" onclick="alert('Ответ отправлен!')">Ответить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ТЕМЫ 5 -->
+<div class="modal fade" id="Modal5" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Магазины с тактильными указателями и табличками Брайля</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div>
+                        <strong>Светлана</strong>
+                        <small class="text-secondary">· 11.03.2026</small>
+                    </div>
+                </div>
+                <p class="mb-4">В каких крупных магазинах и ТРЦ есть тактильные указатели и таблички со шрифтом Брайля?</p>
+                
+                <h6 class="fw-bold mb-3">Ответы:</h6>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Наталья</strong>
+                        <small class="text-secondary">· 4 дня назад</small>
+                    </div>
+                    <p class="mb-0">ТРЦ "Галактика" на ш. Энтузиастов. Там везде тактильные указатели и таблички.</p>
+                </div>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Михаил</strong>
+                        <small class="text-secondary">· 5 дней назад</small>
+                    </div>
+                    <p class="mb-0">В "Ашане" на Ленинградском шоссе тоже есть навигация для слабовидящих.</p>
+                </div>
+                
+                <textarea class="form-control mt-3" rows="2" placeholder="Написать ответ..."></textarea>
+                <button class="btn btn-primary w-100 rounded-pill mt-3" onclick="alert('Ответ отправлен!')">Ответить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ТЕМЫ 6 -->
+<div class="modal fade" id="Modal6" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Как пользоваться индукционной петлей в общественных местах?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div>
+                        <strong>Алексей</strong>
+                        <small class="text-secondary">· 10.03.2026</small>
+                    </div>
+                </div>
+                <p class="mb-4">Видел в некоторых учреждениях значки "индукционная петля". Как ей пользоваться и где она есть?</p>
+                
+                <h6 class="fw-bold mb-3">Ответы:</h6>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Денис</strong>
+                        <small class="text-secondary">· 2 дня назад</small>
+                    </div>
+                    <p class="mb-0">Нужно переключить слуховой аппарат в режим "T" (телекатушка). Есть в библиотеках, музеях, некоторых банках.</p>
+                </div>
+                
+                <div class="border rounded-3 p-3 mb-3 bg-light">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <strong>Кристина</strong>
+                        <small class="text-secondary">· 3 дня назад</small>
+                    </div>
+                    <p class="mb-0">В музее современного искусства на набережной есть индукционная петля в лекционном зале.</p>
+                </div>
+                
+                <textarea class="form-control mt-3" rows="2" placeholder="Написать ответ..."></textarea>
+                <button class="btn btn-primary w-100 rounded-pill mt-3" onclick="alert('Ответ отправлен!')">Ответить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно новой темы -->
+<div class="modal fade" id="newModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Новая тема</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Заголовок</label>
+                        <input type="text" class="form-control" placeholder="Например: Кафе с визуальным меню">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Категория</label>
+                        <select class="form-select">
+                            <option>Кафе и рестораны</option>
+                            <option>Медицина</option>
+                            <option>Культура</option>
+                            <option>Транспорт</option>
+                            <option>Магазины</option>
+                            <option>Образование</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Сообщение</label>
+                        <textarea class="form-control" rows="4" placeholder="Опишите ваш вопрос или опыт..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill" onclick="alert('Тема создана!')">Опубликовать</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальные окна входа/регистрации -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Вход</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <button class="btn btn-primary w-100 rounded-pill">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Регистрация</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Имя</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <button class="btn btn-primary w-100 rounded-pill">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

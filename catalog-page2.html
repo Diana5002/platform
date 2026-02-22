@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог мест — Город без границ (Страница 2)</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="bootstrap-icons-1.13.1/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!--  НАВИГАЦИЯ  -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            <i class="bi bi-geo-alt-fill text-primary me-2"></i>Город<span class="text-primary">без границ</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                <li class="nav-item"><a class="nav-link active fw-semibold" href="catalog.html">Каталог мест</a></li>
+                <li class="nav-item"><a class="nav-link" href="forum.html">Форум</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Вход</button>
+                <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#registerModal">Регистрация</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ХЛЕБНЫЕ КРОШКИ -->
+<div class="bg-light py-2">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Главная</a></li>
+                <li class="breadcrumb-item"><a href="catalog.html" class="text-decoration-none">Каталог мест</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Страница 2</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- ЗАГОЛОВОК -->
+<section class="py-4">
+    <div class="container">
+        <h2 class="fw-bold">Каталог доступных мест</h2>
+        <p class="text-secondary">Найдите кафе, поликлиники, театры и другие учреждения с комфортной средой для людей с нарушениями слуха</p>
+    </div>
+</section>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<section class="pb-5">
+    <div class="container">
+        <div class="row">
+            <!-- САЙДБАР С ФИЛЬТРАМИ -->
+            <div class="col-lg-3 mb-4">
+                <div class="filter-sidebar">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-2"></i>Фильтры</h5>
+                    
+                    <!-- Поиск -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Поиск</label>
+                        <input type="text" class="form-control" placeholder="Название или адрес..." id="searchInput">
+                    </div>
+                    
+                    <!-- Тип заведения -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Тип заведения</label>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-type" type="checkbox" id="cafe" value="cafe" checked>
+                            <label class="form-check-label" for="cafe">Кафе и рестораны</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-type" type="checkbox" id="hospital" value="hospital" checked>
+                            <label class="form-check-label" for="hospital">Медицина</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-type" type="checkbox" id="culture" value="culture" checked>
+                            <label class="form-check-label" for="culture">Культура (театры, кино, музеи)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-type" type="checkbox" id="transport" value="transport" checked>
+                            <label class="form-check-label" for="transport">Транспорт</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-type" type="checkbox" id="education" value="education" checked>
+                            <label class="form-check-label" for="education">Образование</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-type" type="checkbox" id="shops" value="shops" checked>
+                            <label class="form-check-label" for="shops">Магазины и ТЦ</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input filter-type" type="checkbox" id="banks" value="banks" checked>
+                            <label class="form-check-label" for="banks">Банки</label>
+                        </div>
+                    </div>
+                    
+                    <br>
+                    <!-- Элементы доступности -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Элементы доступности</label>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="sign" checked>
+                            <label class="form-check-label" for="sign">Сурдопереводчик</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="subtitles" checked>
+                            <label class="form-check-label" for="subtitles">Субтитры / бегущая строка</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="light" checked>
+                            <label class="form-check-label" for="light">Световые сигналы</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="braille">
+                            <label class="form-check-label" for="braille">Таблички шрифтом Брайля</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="visual">
+                            <label class="form-check-label" for="visual">Визуальное меню / указатели</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="induction">
+                            <label class="form-check-label" for="induction">Индукционная петля</label>
+                        </div>
+                    </div>
+                    
+                                      
+                    <br>           
+                    <!-- Кнопки -->
+                    <button class="btn btn-primary w-100 rounded-pill py-2 mb-2" onclick="applyFilters()">
+                        <i class="bi bi-check2-circle me-2"></i>Применить
+                    </button><br>   
+                    <button class="btn btn-outline-secondary w-100 rounded-pill py-2" onclick="resetFilters()">
+                        Сбросить
+                    </button>
+                </div>
+            </div>
+            
+            <!-- РЕЗУЛЬТАТЫ -->
+            <div class="col-lg-9">
+                <!-- Сортировка и количество -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0">Найдено: <span class="text-primary" id="resultsCount">12</span> мест</h5>
+                    <select class="form-select form-select-sm w-auto" id="sortSelect" onchange="sortCards()">
+                        <option value="popular">По рейтингу (убывание)</option>
+                        <option value="rating">По рейтингу (возрастание)</option>
+                        <option value="new">Сначала новые</option>
+                    </select>
+                </div>
+                
+                <!-- Сетка карточек -->
+                <div class="row g-4" id="cardsContainer">
+                    <!-- Музей 1 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="culture" data-rating="5" data-year="2025" data-title="Музей современного искусства">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#museumModal1">
+                            <img src="images/museum1.jpg" width="300" height="200" class="card-img-top" alt="Музей">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-warning text-dark">Музей</span>
+                                    <span class="rating-stars">★★★★★</span>
+                                </div>
+                                <h6 class="fw-bold">Музей современного искусства</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> наб. Реки, 12</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-headphones"></i> аудиогид с текстом</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-hand-index-thumb"></i> экскурсии с переводом</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Банк 1 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="banks" data-rating="4" data-year="2024" data-title="Сбербанк Главный офис">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#bankModal1">
+                            <img src="images/bank1.jpg" width="300" height="200" class="card-img-top" alt="Банк">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-primary">Банк</span>
+                                    <span class="rating-stars">★★★★☆</span>
+                                </div>
+                                <h6 class="fw-bold">Сбербанк (главный офис)</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> ул. Ленина, 1</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-ear"></i> индукционная петля</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-tablet"></i> видеосвязь с сурдопереводчиком</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                     <!-- Торговый центр 2 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="shops" data-rating="5" data-year="2025" data-title="ТЦ Европейский">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#mallModal2">
+                            <img src="images/mall2.webp" width="300" height="200" class="card-img-top" alt="ТЦ">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-secondary">Торговый центр</span>
+                                    <span class="rating-stars">★★★★★</span>
+                                </div>
+                                <h6 class="fw-bold">ТЦ "Европейский"</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> пл. Европы, 2</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-map"></i> тактильная навигация</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-lightbulb"></i> световые указатели</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Парк 1 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="culture" data-rating="5" data-year="2025" data-title="Центральный парк">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#parkModal1">
+                            <img src="images/park1.jpg" width="300" height="200" class="card-img-top" alt="Парк">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-warning text-dark">Парк</span>
+                                    <span class="rating-stars">★★★★★</span>
+                                </div>
+                                <h6 class="fw-bold">Центральный парк</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> ул. Парковая, 1</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-map"></i> тактильные указатели</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-lightbulb"></i> световая навигация</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Спорткомплекс 1 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="sports" data-rating="4" data-year="2024" data-title="Фитнес-центр Адаптив">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#sportModal1">
+                            <img src="images/sport1.jpg" width="300" height="200" class="card-img-top" alt="Спорткомплекс">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-primary">Спорт</span>
+                                    <span class="rating-stars">★★★★☆</span>
+                                </div>
+                                <h6 class="fw-bold">Фитнес-центр "Адаптив"</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> ул. Спортивная, 5</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-chat-quote"></i> тренер знает жесты</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-lightbulb"></i> световые сигналы</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Аптека 1 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="hospital" data-rating="4" data-year="2024" data-title="Аптека Здоровье">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#aptekaModal1">
+                            <img src="images/apteka1.webp" width="300" height="200" class="card-img-top" alt="Аптека">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-success">Аптека</span>
+                                    <span class="rating-stars">★★★★☆</span>
+                                </div>
+                                <h6 class="fw-bold">Аптека "Здоровье"</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> пр. Мира, 25</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-chat-quote"></i> текстовые консультации</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-lightbulb"></i> световое табло</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Вокзал 1 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="transport" data-rating="4" data-year="2025" data-title="Железнодорожный вокзал">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#vokzalModal1">
+                            <img src="images/vokzal1.jpg" width="300" height="200" class="card-img-top" alt="Вокзал">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-info text-dark">Вокзал</span>
+                                    <span class="rating-stars">★★★★☆</span>
+                                </div>
+                                <h6 class="fw-bold">Железнодорожный вокзал</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> Привокзальная пл., 1</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-tv"></i> информационные табло</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-megaphone"></i> бегущая строка</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Почта 1 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="services" data-rating="3" data-year="2023" data-title="Главпочтамт">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#postModal1">
+                            <img src="images/post1.jpg" width="300" height="200" class="card-img-top" alt="Почта">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-secondary">Почта</span>
+                                    <span class="rating-stars">★★★☆☆</span>
+                                </div>
+                                <h6 class="fw-bold">Главпочтамт</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> ул. Кирова, 15</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-chat-quote"></i> можно написать текст</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-braille"></i> тактильные указатели</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Детский сад 1 -->
+                    <div class="col-md-6 col-xl-4 card-item" data-type="education" data-rating="5" data-year="2025" data-title="Детский сад для глухих детей">
+                        <div class="card" data-bs-toggle="modal" data-bs-target="#kinderModal1">
+                            <img src="images/kinder1.jpg" width="300" height="200" class="card-img-top" alt="Детский сад">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-success">Детский сад</span>
+                                    <span class="rating-stars">★★★★★</span>
+                                </div>
+                                <h6 class="fw-bold">Детский сад для глухих детей</h6>
+                                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt"></i> ул. Садовая, 8</p>
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark me-1"><i class="bi bi-hand-index-thumb"></i> педагоги знают жесты</span>
+                                    <span class="badge bg-light text-dark"><i class="bi bi-lightbulb"></i> световые сигналы</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                                 
+                <!-- Пагинация -->
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item">
+                            <a class="page-link" href="catalog.html">
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="catalog.html">1</a></li>
+                        <li class="page-item active"><a class="page-link" href="catalog-page2.html">2</a></li>
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="text-center text-secondary small mt-2">
+                    Страница 2 из 2 (всего 18 мест)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold"><i class="bi bi-geo-alt-fill me-2"></i>Город без границ</h5>
+                <p class="small text-white-50">Информационно-навигационная платформа для людей с нарушениями слуха.</p>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h6>Навигация</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="index.html" class="text-white-50 text-decoration-none">Главная</a></li>
+                    <li><a href="catalog.html" class="text-white-50 text-decoration-none">Каталог мест</a></li>
+                    <li><a href="forum.html" class="text-white-50 text-decoration-none">Форум</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6>О проекте</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="#" class="text-white-50 text-decoration-none">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6>Мы в соцсетях</h6>
+                <div class="d-flex gap-3 fs-4">
+                    <a href="#" class="text-white-50"><i class="bi bi-telegram"></i></a>
+                    <a href="#" class="text-white-50"><i class="bi bi-vk"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center text-white-50 small">
+            &copy 2026 Город без границ — Веб-Гении
+        </div>
+    </div>
+</footer>
+
+<!-- МОДАЛЬНЫЕ ОКНА ДЛЯ НОВЫХ МЕСТ -->
+
+<!-- Музей Modal -->
+<div class="modal fade" id="museumModal1" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Музей современного искусства</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <img src="images/museum1.jpg" width="400" height="300" class="img-fluid rounded-4 w-100" alt="Музей">
+                    </div>
+                    <div class="col-md-7">
+                        <span class="badge bg-warning text-dark mb-2">Музей</span>
+                        <div class="rating-stars mb-2">★★★★★ (5.0)</div>
+                        <p class="text-secondary mb-2"><i class="bi bi-geo-alt"></i> наб. Реки, 12</p>
+                        <p class="text-secondary mb-3">Современное выставочное пространство с полной адаптацией для людей с нарушением слуха. Все экскурсии сопровождаются переводом на жестовый язык.</p>
+                        
+                        <h6 class="fw-bold mb-2">Доступно:</h6>
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-hand-index-thumb text-primary"></i> экскурсии с переводом</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-headphones text-primary"></i> аудиогид с текстом</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-braille text-primary"></i> тактильные таблички</span>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-2">Оставить отзыв</h6>
+                            <select class="form-select mb-2">
+                                <option>5 ★★★★★</option>
+                                <option>4 ★★★★☆</option>
+                                <option>3 ★★★☆☆</option>
+                            </select>
+                            <textarea class="form-control mb-2" rows="2" placeholder="Ваш отзыв..."></textarea>
+                            <button class="btn btn-primary w-100 rounded-pill" onclick="alert('Спасибо за отзыв!')">Отправить</button>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6 class="fw-bold mb-2">Последние отзывы:</h6>
+                            <div class="border rounded p-2 mb-2 bg-light">
+                                <strong>Анна:</strong> <span class="rating-stars">★★★★★</span>
+                                <p class="mb-0 small">Замечательная экскурсия с переводчиком. Очень интересно!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4">Построить маршрут</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Банк Modal -->
+<div class="modal fade" id="bankModal1" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold fs-4">Сбербанк (главный офис)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5 mb-3 mb-md-0">
+                        <img src="images/bank1.jpg" width="400" height="300" class="img-fluid rounded-4 w-100" alt="Банк">
+                    </div>
+                    <div class="col-md-7">
+                        <span class="badge bg-primary mb-2">Банк</span>
+                        <div class="rating-stars mb-2">★★★★☆ (4.2)</div>
+                        <p class="text-secondary mb-2"><i class="bi bi-geo-alt"></i> ул. Ленина, 1</p>
+                        <p class="text-secondary mb-3">Главный офис банка оборудован индукционной петлей и системой видеосвязи с сурдопереводчиком. Сотрудники обучены работе с клиентами с нарушением слуха.</p>
+                        
+                        <h6 class="fw-bold mb-2">Доступно:</h6>
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-ear text-primary"></i> индукционная петля</span>
+                            <span class="badge bg-light text-dark px-3 py-2 me-2 mb-2"><i class="bi bi-tablet text-primary"></i> видеосвязь с сурдопереводчиком</span>
+                        </div>
+                        
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold mb-2">Оставить отзыв</h6>
+                            <select class="form-select mb-2">
+                                <option>5 ★★★★★</option>
+                                <option>4 ★★★★☆</option>
+                                <option>3 ★★★☆☆</option>
+                            </select>
+                            <textarea class="form-control mb-2" rows="2" placeholder="Ваш отзыв..."></textarea>
+                            <button class="btn btn-primary w-100 rounded-pill" onclick="alert('Спасибо за отзыв!')">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4">Построить маршрут</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Остальные модальные окна создаются по аналогии... -->
+
+<!-- МОДАЛЬНОЕ ОКНО ВХОДА -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Вход на платформу</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="example@mail.ru">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control" placeholder="">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Регистрация</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Имя</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS и скрипт сортировки -->
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Функция сортировки карточек
+function sortCards() {
+    var sortValue = document.getElementById('sortSelect').value;
+    var container = document.getElementById('cardsContainer');
+    var cards = Array.from(document.querySelectorAll('.card-item'));
+    
+    // Сортируем карточки
+    cards.sort(function(a, b) {
+        var ratingA = parseFloat(a.dataset.rating);
+        var ratingB = parseFloat(b.dataset.rating);
+        var yearA = parseInt(a.dataset.year);
+        var yearB = parseInt(b.dataset.year);
+        
+        if (sortValue === 'popular' || sortValue === 'rating-desc') {
+            // По рейтингу (убывание)
+            return ratingB - ratingA;
+        } else if (sortValue === 'rating') {
+            // По рейтингу (возрастание)
+            return ratingA - ratingB;
+        } else if (sortValue === 'new') {
+            // По году (убывание - новые сначала)
+            return yearB - yearA;
+        } else {
+            return 0;
+        }
+    });
+    
+    // Очищаем контейнер
+    container.innerHTML = '';
+    
+    // Добавляем отсортированные карточки
+    for (var i = 0; i < cards.length; i++) {
+        container.appendChild(cards[i]);
+    }
+    
+    // Обновляем счетчик
+    updateResultsCount();
+}
+
+// Функция применения фильтров
+function applyFilters() {
+    // Получаем выбранные типы
+    var selectedTypes = [];
+    var checkboxes = document.querySelectorAll('.filter-type:checked');
+    
+    for (var i = 0; i < checkboxes.length; i++) {
+        selectedTypes.push(checkboxes[i].value);
+    }
+    
+    var cards = document.querySelectorAll('.card-item');
+    var visibleCount = 0;
+    
+    for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var cardType = card.dataset.type;
+        
+        if (selectedTypes.length === 0 || selectedTypes.indexOf(cardType) !== -1) {
+            card.style.display = 'block';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    }
+    
+    // Обновляем счетчик
+    document.getElementById('resultsCount').textContent = visibleCount;
+}
+
+// Функция сброса фильтров
+function resetFilters() {
+    // Сбрасываем чекбоксы
+    var checkboxes = document.querySelectorAll('.filter-type');
+    for (var i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = true;
+    }
+    
+    // Показываем все карточки
+    var cards = document.querySelectorAll('.card-item');
+    for (var i = 0; i < cards.length; i++) {
+        cards[i].style.display = 'block';
+    }
+    
+    // Обновляем счетчик
+    updateResultsCount();
+    
+    // Сбрасываем сортировку на популярные
+    document.getElementById('sortSelect').value = 'popular';
+    sortCards();
+}
+
+// Функция обновления счетчика
+function updateResultsCount() {
+    var cards = document.querySelectorAll('.card-item');
+    var visibleCount = 0;
+    
+    for (var i = 0; i < cards.length; i++) {
+        if (cards[i].style.display !== 'none') {
+            visibleCount++;
+        }
+    }
+    
+    document.getElementById('resultsCount').textContent = visibleCount;
+}
+
+// Поиск по названию
+document.getElementById('searchInput').addEventListener('input', function(e) {
+    var searchText = e.target.value.toLowerCase();
+    var cards = document.querySelectorAll('.card-item');
+    var visibleCount = 0;
+    
+    for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var title = card.dataset.title.toLowerCase();
+        
+        if (title.indexOf(searchText) !== -1) {
+            card.style.display = 'block';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    }
+    
+    document.getElementById('resultsCount').textContent = visibleCount;
+});
+
+// Инициализация при загрузке
+document.addEventListener('DOMContentLoaded', function() {
+    updateResultsCount();
+});
+</script>
+
+</body>
+</html>
